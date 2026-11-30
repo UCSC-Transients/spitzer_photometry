@@ -1,0 +1,737 @@
+{
+  "base_sha": "cab35d00fc2e047d1108bb5e5a03b53c860a2d4a",
+  "pr_base": "main",
+  "run_id": "20261126-06",
+  "worktree": "/Users/rfoley/spitzer_photometry/.worktrees/author-06-transient-20261126-06",
+  "experiment_source_sha256": "983c07610f93e295d4e780304b22057f4206caf0e9e7a944be52586bb8436ed8",
+  "corrected_source_sha256": "f7ccd62197d534985cae59cece0bfebead1ba76a1ea01d0177f0b51769a2f13e",
+  "measured_pre_correction_git_head": "9b73ccf0e900c5dbbde03c733270d974d77e9018",
+  "scope": "Opt-in positive single-band campaign; unchanged Stage5 core and production defaults",
+  "science_promotion_approved": false,
+  "findings": {
+    "RV27_01": "resolved, unchanged",
+    "RV27_02": "original blocker resolved; residual precision-bound P3 deferred with saved near-collinear and broad-kernel oracle probes",
+    "RV27_03_to_06": "resolved, unchanged"
+  },
+  "tests": [
+    {
+      "name": "full",
+      "tests": 557,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 5,
+      "seconds": 75.851,
+      "artifact": ".test-artifacts/stage6/full.xml",
+      "sha256": "75abccba99ed4e78168e7741f7855828926e84a4b7f159334ce103080875cd43"
+    },
+    {
+      "name": "full2",
+      "tests": 558,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 5,
+      "seconds": 85.883,
+      "artifact": ".test-artifacts/stage6/full2.xml",
+      "sha256": "9c5fe420e873fe17aa3b323bf8db728e4794b88e7d533971c78e2a43c335db92"
+    },
+    {
+      "name": "units",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.679,
+      "artifact": ".test-artifacts/stage6/units.xml",
+      "sha256": "58af0236a4d482d533a567c0b8a601801334a5b4013cfffed03f1c7c6d57c21c"
+    },
+    {
+      "name": "slow",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 419.056,
+      "artifact": ".test-artifacts/stage6/slow.xml",
+      "sha256": "4b6083278b46ed9be708f83c61ece7a49609092985116f7d6373e0b28e9806cf"
+    },
+    {
+      "name": "real",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.39,
+      "artifact": ".test-artifacts/stage6/real.xml",
+      "sha256": "330450be77f8ca6e6cd3281a823dbc9d9102e78d462178ab44e8bddc127099e9"
+    }
+  ],
+  "stage5_science_regression": {
+    "cases": 6,
+    "failures": 0,
+    "draws": 4096
+  },
+  "heldout": {
+    "total_runs": 90,
+    "completed": 82,
+    "explicit_no_template_failures": 8,
+    "independent_noise_seeds_per_case": 8,
+    "valid_sr1_case_results": {
+      "bright": {
+        "central95_binomial95": [
+          0.6755924351161318,
+          1.0
+        ],
+        "central95_successes": 8,
+        "central95_trials": 8,
+        "central_unconditional_success_fraction": 1.0,
+        "completed": 8,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 0,
+        "failures_by_type": {},
+        "independent_trials": 8,
+        "mean_attenuation_ratio": 0.9922246256267105,
+        "mean_bias_jy": -1.555074874657895e-05,
+        "scatter_jy": 4.5530144498451134e-05,
+        "upper95_binomial95": [
+          0.5291118177871563,
+          0.9775825085499423
+        ],
+        "upper95_successes": 7,
+        "upper95_trials": 8
+      },
+      "complex-near": {
+        "central95_binomial95": [
+          0.5291118177871563,
+          0.9775825085499423
+        ],
+        "central95_successes": 7,
+        "central95_trials": 8,
+        "central_unconditional_success_fraction": 0.875,
+        "completed": 8,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 0,
+        "failures_by_type": {},
+        "independent_trials": 8,
+        "mean_attenuation_ratio": 0.8462470601006802,
+        "mean_bias_jy": -4.6125881969795926e-05,
+        "scatter_jy": 3.272559054114789e-05,
+        "upper95_binomial95": [
+          0.40927543031017727,
+          0.9285207872478887
+        ],
+        "upper95_successes": 6,
+        "upper95_trials": 8
+      },
+      "contaminated": {
+        "central95_binomial95": [
+          0.07147921275211133,
+          0.5907245696898228
+        ],
+        "central95_successes": 2,
+        "central95_trials": 8,
+        "central_unconditional_success_fraction": 0.25,
+        "completed": 8,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 0,
+        "failures_by_type": {},
+        "independent_trials": 8,
+        "mean_attenuation_ratio": 0.6432228030222744,
+        "mean_bias_jy": -0.00010703315909331765,
+        "scatter_jy": 4.55268811168193e-05,
+        "upper95_binomial95": [
+          0.07147921275211133,
+          0.5907245696898228
+        ],
+        "upper95_successes": 2,
+        "upper95_trials": 8
+      },
+      "geometry": {
+        "central95_binomial95": [
+          0.5291118177871563,
+          0.9775825085499423
+        ],
+        "central95_successes": 7,
+        "central95_trials": 8,
+        "central_unconditional_success_fraction": 0.875,
+        "completed": 8,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 0,
+        "failures_by_type": {},
+        "independent_trials": 8,
+        "mean_attenuation_ratio": 0.8652304363235295,
+        "mean_bias_jy": -4.043086910294115e-05,
+        "scatter_jy": 5.3100749914691187e-05,
+        "upper95_binomial95": [
+          0.40927543031017727,
+          0.9285207872478887
+        ],
+        "upper95_successes": 6,
+        "upper95_trials": 8
+      },
+      "low": {
+        "central95_binomial95": [
+          0.6755924351161318,
+          1.0
+        ],
+        "central95_successes": 8,
+        "central95_trials": 8,
+        "central_unconditional_success_fraction": 1.0,
+        "completed": 8,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 0,
+        "failures_by_type": {},
+        "independent_trials": 8,
+        "mean_attenuation_ratio": 1.08866253364884,
+        "mean_bias_jy": 4.4331266824420055e-06,
+        "scatter_jy": 3.06400014604903e-05,
+        "upper95_binomial95": [
+          0.6755924351161318,
+          1.0
+        ],
+        "upper95_successes": 8,
+        "upper95_trials": 8
+      },
+      "model-mismatch": {
+        "central95_binomial95": [
+          0.5291118177871563,
+          0.9775825085499423
+        ],
+        "central95_successes": 7,
+        "central95_trials": 8,
+        "central_unconditional_success_fraction": 0.875,
+        "completed": 8,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 0,
+        "failures_by_type": {},
+        "independent_trials": 8,
+        "mean_attenuation_ratio": 0.9207032764449834,
+        "mean_bias_jy": -2.3789017066504997e-05,
+        "scatter_jy": 4.559989596523528e-05,
+        "upper95_binomial95": [
+          0.5291118177871563,
+          0.9775825085499423
+        ],
+        "upper95_successes": 7,
+        "upper95_trials": 8
+      },
+      "no-template": {
+        "central95_binomial95": null,
+        "central95_successes": 0,
+        "central95_trials": 0,
+        "central_unconditional_success_fraction": 0.0,
+        "completed": 0,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 8,
+        "failures_by_type": {
+          "NumericalFailure": 8
+        },
+        "independent_trials": 8,
+        "mean_attenuation_ratio": null,
+        "mean_bias_jy": null,
+        "scatter_jy": null,
+        "upper95_binomial95": null,
+        "upper95_successes": 0,
+        "upper95_trials": 0
+      },
+      "one-template": {
+        "central95_binomial95": [
+          0.3057423946026341,
+          0.8631557141763988
+        ],
+        "central95_successes": 5,
+        "central95_trials": 8,
+        "central_unconditional_success_fraction": 0.625,
+        "completed": 8,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 0,
+        "failures_by_type": {},
+        "independent_trials": 8,
+        "mean_attenuation_ratio": 0.7116434780145388,
+        "mean_bias_jy": -8.650695659563837e-05,
+        "scatter_jy": 3.905856085635791e-05,
+        "upper95_binomial95": [
+          0.13684428582360114,
+          0.6942576053973659
+        ],
+        "upper95_successes": 3,
+        "upper95_trials": 8
+      },
+      "phase-roll-mask": {
+        "central95_binomial95": [
+          0.6755924351161318,
+          1.0
+        ],
+        "central95_successes": 8,
+        "central95_trials": 8,
+        "central_unconditional_success_fraction": 1.0,
+        "completed": 8,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 0,
+        "failures_by_type": {},
+        "independent_trials": 8,
+        "mean_attenuation_ratio": 0.991056991625038,
+        "mean_bias_jy": -2.682902512488594e-06,
+        "scatter_jy": 3.008013887516943e-05,
+        "upper95_binomial95": [
+          0.6755924351161318,
+          1.0
+        ],
+        "upper95_successes": 8,
+        "upper95_trials": 8
+      },
+      "zero": {
+        "central95_binomial95": null,
+        "central95_successes": 0,
+        "central95_trials": 0,
+        "central_unconditional_success_fraction": null,
+        "completed": 8,
+        "coverage_interpretation": "inclusion frequency among completed independent trials; failures separately counted, zero excluded from central coverage",
+        "failed": 0,
+        "failures_by_type": {},
+        "independent_trials": 8,
+        "mean_attenuation_ratio": null,
+        "mean_bias_jy": 3.1892989898164346e-05,
+        "scatter_jy": 1.8341508846884844e-05,
+        "upper95_binomial95": [
+          0.6755924351161318,
+          1.0
+        ],
+        "upper95_successes": 8,
+        "upper95_trials": 8
+      }
+    },
+    "geometry_order_pairs": [
+      {
+        "base_status": "completed",
+        "case": "geometry",
+        "flux_difference_jy": 2.428594699663495e-07,
+        "geometry_order": 5,
+        "independent_coverage_trial": false,
+        "seed": 71011,
+        "sr": 1,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "geometry",
+        "flux_difference_jy": -2.8376513257650777e-06,
+        "geometry_order": 5,
+        "independent_coverage_trial": false,
+        "seed": 71023,
+        "sr": 1,
+        "status": "completed"
+      }
+    ],
+    "invalid_original_sr_pairs": [
+      {
+        "base_status": "completed",
+        "case": "low",
+        "flux_difference_jy": 5.7435687612525615e-06,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 71011,
+        "sr": 2,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "low",
+        "flux_difference_jy": 0.00015765943163368085,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 71011,
+        "sr": 4,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "complex-near",
+        "flux_difference_jy": 1.1282670534542487e-05,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 71011,
+        "sr": 2,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "complex-near",
+        "flux_difference_jy": 6.779194842040909e-05,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 71011,
+        "sr": 4,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "low",
+        "flux_difference_jy": 9.313560622032132e-06,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 71023,
+        "sr": 2,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "low",
+        "flux_difference_jy": 0.00016071219414803738,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 71023,
+        "sr": 4,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "complex-near",
+        "flux_difference_jy": 1.7076695069138405e-05,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 71023,
+        "sr": 2,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "complex-near",
+        "flux_difference_jy": 7.688959360966496e-05,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 71023,
+        "sr": 4,
+        "status": "completed"
+      }
+    ],
+    "invalid_sr_reason": "Fixture incorrectly divided GP surface brightness mean/SD by SR squared; these eight pairs are not convergence evidence.",
+    "minimum_ess": 1724.9096297609024,
+    "predictive_tail_range": [
+      0.001949317738791423,
+      0.001949317738791423
+    ],
+    "static_geometry_model_variance_fraction_range": [
+      0.062475108397912406,
+      0.59125340378099
+    ],
+    "selected_host_star_nucleus_flux_max_abs_correlations": [
+      0.11465219320879548,
+      0.024846106489927855,
+      0.18893879642906264
+    ],
+    "leakage_interpretation": "Selected component correlations, conditional/between variance, attenuation and zero-flux results; zero posterior means are not uniquely attributable to host leakage.",
+    "boundary_calibration": {
+      "interpretation": "posterior probabilities, not clipped symmetric errors or detection confidence",
+      "limitation": "known-static scalar check only",
+      "records": {
+        "exact-zero": {
+          "central95_binomial95": [
+            -1.0842021724855044e-19,
+            0.001917047281252829
+          ],
+          "central95_inclusion": 0.0,
+          "trials": 2000,
+          "upper95_binomial95": [
+            0.9980829527187471,
+            1.0
+          ],
+          "upper95_inclusion": 1.0
+        },
+        "prior-predictive": {
+          "central95_binomial95": [
+            0.9400999950103996,
+            0.9591727453891916
+          ],
+          "central95_inclusion": 0.9505,
+          "trials": 2000,
+          "upper95_binomial95": [
+            0.9406443633026174,
+            0.9596264600496924
+          ],
+          "upper95_inclusion": 0.951
+        }
+      },
+      "seed": 88001
+    },
+    "peak_process_rss_mib": 433.828125
+  },
+  "units_correction": {
+    "post_unblinding": true,
+    "scope": "Restore documented native-equivalent surface brightness units, no noise/threshold change",
+    "independent_new_coverage_trials": 0,
+    "reused_development_seeds": [
+      61001,
+      61027
+    ],
+    "completed": 12,
+    "failed": 0,
+    "paired_refinements": [
+      {
+        "base_status": "completed",
+        "case": "low",
+        "flux_difference_jy": 2.827130992068665e-06,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 61001,
+        "sr": 2,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "low",
+        "flux_difference_jy": 4.7005181792544005e-06,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 61001,
+        "sr": 4,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "complex-near",
+        "flux_difference_jy": 3.5845247453209785e-06,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 61001,
+        "sr": 2,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "complex-near",
+        "flux_difference_jy": 1.4347397487494691e-05,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 61001,
+        "sr": 4,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "low",
+        "flux_difference_jy": 3.6065893410902443e-06,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 61027,
+        "sr": 2,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "low",
+        "flux_difference_jy": 4.778991280777319e-06,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 61027,
+        "sr": 4,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "complex-near",
+        "flux_difference_jy": 6.609962089966211e-06,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 61027,
+        "sr": 2,
+        "status": "completed"
+      },
+      {
+        "base_status": "completed",
+        "case": "complex-near",
+        "flux_difference_jy": 1.6663130913407108e-05,
+        "geometry_order": 3,
+        "independent_coverage_trial": false,
+        "seed": 61027,
+        "sr": 4,
+        "status": "completed"
+      }
+    ],
+    "sr1_arrays": [
+      {
+        "corrected_case": 0,
+        "original_case": 1,
+        "identical_arrays": true
+      },
+      {
+        "corrected_case": 3,
+        "original_case": 3,
+        "identical_arrays": true
+      },
+      {
+        "corrected_case": 6,
+        "original_case": 11,
+        "identical_arrays": true
+      },
+      {
+        "corrected_case": 9,
+        "original_case": 13,
+        "identical_arrays": true
+      }
+    ],
+    "replay": "Apply post-freeze-units-correction.patch in reverse to reconstruct numerical/experiment sources of the original frozen run; its old checkpoint is not published.",
+    "peak_process_rss_mib": 316.984375
+  },
+  "local_performance": {
+    "worker_records": 80,
+    "confirmations": 0,
+    "retries": 0,
+    "acceptance": "unmet: Stage1 cold, Stage5 small/warm and native9/cold timing dispersion",
+    "measurements": {
+      "stage1": {
+        "cold": {
+          "status": "inconclusive",
+          "numerical_passed": true,
+          "base_seconds": 0.032973541878163815,
+          "head_seconds": 0.033744749845936894,
+          "base_relative_mad": 0.06090112769439157,
+          "head_relative_mad": 0.15623294875479254,
+          "maximum_head_rss_mib": 186.234375
+        },
+        "warm": {
+          "status": "passed",
+          "numerical_passed": true,
+          "base_seconds": 0.004964791936799884,
+          "head_seconds": 0.0056133330799639225,
+          "base_relative_mad": 0.06128978387768043,
+          "head_relative_mad": 0.07396818344223974,
+          "maximum_head_rss_mib": 182.359375
+        }
+      },
+      "stage5-small": {
+        "cold": {
+          "status": "passed",
+          "numerical_passed": true,
+          "base_seconds": 0.10345295793376863,
+          "head_seconds": 0.10794029198586941,
+          "base_relative_mad": 0.07468974358305529,
+          "head_relative_mad": 0.029816243063870075,
+          "maximum_head_rss_mib": 225.6875
+        },
+        "warm": {
+          "status": "inconclusive",
+          "numerical_passed": true,
+          "base_seconds": 0.08703629090450704,
+          "head_seconds": 0.08820229186676443,
+          "base_relative_mad": 0.17675910452289775,
+          "head_relative_mad": 0.04841049976725592,
+          "maximum_head_rss_mib": 237.703125
+        }
+      },
+      "stage5-native9": {
+        "cold": {
+          "status": "inconclusive",
+          "numerical_passed": true,
+          "base_seconds": 0.2706462498754263,
+          "head_seconds": 0.22541883308440447,
+          "base_relative_mad": 0.13515382183157587,
+          "head_relative_mad": 0.10272618641151188,
+          "maximum_head_rss_mib": 231.34375
+        },
+        "warm": {
+          "status": "passed",
+          "numerical_passed": true,
+          "base_seconds": 0.1727391250897199,
+          "head_seconds": 0.18252791720442474,
+          "base_relative_mad": 0.028270231288358476,
+          "head_relative_mad": 0.0038459856891517774,
+          "maximum_head_rss_mib": 222.921875
+        }
+      },
+      "stage6": {
+        "cold": {
+          "status": "passed",
+          "numerical_passed": true,
+          "base_seconds": 1.6339960410259664,
+          "head_seconds": 1.648758334107697,
+          "base_relative_mad": 0.01982088637735635,
+          "head_relative_mad": 0.01160388297579414,
+          "maximum_head_rss_mib": 233.828125
+        },
+        "warm": {
+          "status": "passed",
+          "numerical_passed": true,
+          "base_seconds": 1.5941879160236567,
+          "head_seconds": 1.6924342920538038,
+          "base_relative_mad": 0.02771431995621866,
+          "head_relative_mad": 0.0516106447774014,
+          "maximum_head_rss_mib": 246.125
+        }
+      }
+    },
+    "stage6_comparison": "Identical new consumer on base/head static engines; no historical transient speedup comparison"
+  },
+  "manifests": [
+    {
+      "manifest": ".test-artifacts/stage6/development/manifest.json",
+      "checked": 13575,
+      "failures": []
+    },
+    {
+      "manifest": ".test-artifacts/stage6/heldout/manifest.json",
+      "checked": 28338,
+      "failures": []
+    },
+    {
+      "manifest": ".test-artifacts/stage6/paired/stage1/manifest.json",
+      "checked": 43,
+      "failures": []
+    },
+    {
+      "manifest": ".test-artifacts/stage6/paired/stage5/manifest.json",
+      "checked": 745,
+      "failures": []
+    },
+    {
+      "manifest": ".test-artifacts/stage6/paired/stage6/manifest.json",
+      "checked": 2294,
+      "failures": []
+    },
+    {
+      "manifest": ".test-artifacts/stage6/units-correction/manifest.json",
+      "checked": 3236,
+      "failures": []
+    }
+  ],
+  "retained_failures": {
+    "initial_importance_ess": {
+      "status": "failed",
+      "type": "NumericalFailure",
+      "error": "Sequential posterior ESS unresolved; no flux interval emitted",
+      "diagnostics": {
+        "candidates": [
+          {
+            "label": "gp3.66-point-geometry0",
+            "template_draws": 8192,
+            "ess": 9.066384038772934,
+            "log_science_evidence": 1253.41404775047,
+            "relative_evidence_mc_se": 0.3319269280299292,
+            "maximum_template_weight": 0.22004764854243664
+          }
+        ]
+      },
+      "seconds": 1.8614669590024278
+    },
+    "initial_test_failure": "Auto PRF mode selected unsupported exact scene operator; the contract test now explicitly selects supported anchor mode. Production exact-mode rejection is unchanged."
+  },
+  "unresolved_gates": [
+    "agreed absolute bias/coverage tolerances",
+    "native held-out predictive residual adequacy",
+    "template-poor/contaminated attenuation and coverage",
+    "SR and continuous geometry convergence",
+    "absolute real PRF and held-out real BCD validation",
+    "real resolved nuclear quadrature",
+    "very large observation-space scaling",
+    "Stage5 precision-bound P3 follow-up",
+    "local performance dispersion"
+  ],
+  "artifact_root": "/Users/rfoley/spitzer_photometry/.worktrees/author-06-transient-20261126-06/.test-artifacts/stage6",
+  "artifact_directories": [
+    "heldout",
+    "development",
+    "units-correction",
+    "paired",
+    "stage5-regression"
+  ],
+  "ci": "Required fast/numerical/paired jobs and optional extended coverage workflow; exact-head CI status recorded in PR body."
+}

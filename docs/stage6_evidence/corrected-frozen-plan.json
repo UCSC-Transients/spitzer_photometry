@@ -1,0 +1,90 @@
+{
+  "source_sha256": "f7ccd62197d534985cae59cece0bfebead1ba76a1ea01d0177f0b51769a2f13e",
+  "cases": [
+    {
+      "name": "zero",
+      "flux": 0.0
+    },
+    {
+      "name": "low",
+      "flux": 5e-05
+    },
+    {
+      "name": "bright",
+      "flux": 0.002
+    },
+    {
+      "name": "complex-near",
+      "flux": 0.0003,
+      "complexity": 2.0,
+      "separation": 0.15
+    },
+    {
+      "name": "phase-roll-mask",
+      "flux": 0.0003,
+      "phase": 0.43,
+      "same_roll": true,
+      "masked": true
+    },
+    {
+      "name": "one-template",
+      "flux": 0.0003,
+      "templates": 1
+    },
+    {
+      "name": "contaminated",
+      "flux": 0.0003,
+      "contaminated": true
+    },
+    {
+      "name": "model-mismatch",
+      "flux": 0.0003,
+      "optical_width": 0.8,
+      "nucleus_width": 0.12
+    },
+    {
+      "name": "geometry",
+      "flux": 0.0003,
+      "uncertain": true
+    },
+    {
+      "name": "no-template",
+      "flux": 0.0003,
+      "templates": 0
+    }
+  ],
+  "development_seeds": [
+    61001,
+    61027,
+    61031
+  ],
+  "heldout_seeds": [
+    71011,
+    71023,
+    71039,
+    71059,
+    71069,
+    71081,
+    71089,
+    71119
+  ],
+  "draws": 8192,
+  "minimum_ess": 256,
+  "minimum_static_accepted": 512,
+  "sr_pairs": [
+    1,
+    2,
+    4
+  ],
+  "geometry_orders": [
+    3,
+    5
+  ],
+  "flux_prior_sigma_jy": 0.003,
+  "model_selection": "fixed two GP/nuclear candidates, equal prior mass; template evidence then science update",
+  "host_units": "Jy/native pixel surface brightness; mean=1.2e-4 and SD=5e-5 independent of SR",
+  "interval": "95% central posterior credible interval; one-sided 95% posterior upper limit",
+  "fractional_bias_tolerance": null,
+  "coverage_tolerance": null,
+  "science_promotion_approved": false
+}

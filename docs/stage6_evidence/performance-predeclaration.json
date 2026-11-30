@@ -1,0 +1,20 @@
+{
+  "declared_utc": "2026-11-27T15:19:48.417368+00:00",
+  "base": "cab35d00fc2e047d1108bb5e5a03b53c860a2d4a",
+  "head": "9b73ccf0e900c5dbbde03c733270d974d77e9018",
+  "source_sha256": "983c07610f93e295d4e780304b22057f4206caf0e9e7a944be52586bb8436ed8",
+  "repeats": 5,
+  "threads": 1,
+  "order": [
+    "Stage1 unchanged stable API",
+    "Stage5 small/native9 draws1024",
+    "Stage6 new common consumer draws2048"
+  ],
+  "minimum_stage6_ess": 256,
+  "minimum_static_accepted": 512,
+  "noise": "unchanged; 15 microJy/pixel plus independently generated 2 microJy background uncertainty",
+  "budgets": "All existing Stage1/5 gates retained, plus identical arrays and hard 1GiB RSS for Stage6",
+  "confirmation": "Only existing predeclared suspected-regression confirmation; persistent dispersion remains unmet. No reruns until green.",
+  "isolation": "No other task-launched tests or injections during paired timing",
+  "science_promotion_approved": false
+}
