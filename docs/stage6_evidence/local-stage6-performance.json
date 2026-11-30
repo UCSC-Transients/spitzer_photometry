@@ -1,0 +1,202 @@
+{
+  "config": {
+    "consumer_repo": "/Users/rfoley/spitzer_photometry/.worktrees/author-06-transient-20261126-06",
+    "consumer_sha256": "983c07610f93e295d4e780304b22057f4206caf0e9e7a944be52586bb8436ed8",
+    "draws": 2048,
+    "threads": 1,
+    "repeats": 5,
+    "seed": 61001,
+    "posterior_seed": 161001,
+    "minimum_ess": 256,
+    "minimum_accepted": 512,
+    "comparison": "same new consumer on both static engines; new feature has no historical transient baseline",
+    "budgets": "unchanged Stage 1 time/memory/MAD and Stage 5 hard 1 GiB RSS"
+  },
+  "status": "passed",
+  "cases": {
+    "cold": {
+      "numerical": {
+        "passed": true,
+        "maximum_absolute_difference": 0.0,
+        "maximum_relative_difference": 0.0,
+        "comparisons": 80
+      },
+      "record_gates": [
+        {
+          "status": "passed",
+          "failures": [],
+          "rss_failures": []
+        }
+      ],
+      "physics": true,
+      "performance": {
+        "base": {
+          "time": {
+            "samples": [
+              2.033599709160626,
+              1.8471997091546655,
+              1.6179778329096735,
+              1.6016087911557406,
+              1.6339960410259664
+            ],
+            "median": 1.6339960410259664,
+            "mad": 0.03238724987022579,
+            "relative_mad": 0.01982088637735635,
+            "minimum": 1.6016087911557406,
+            "maximum": 2.033599709160626
+          },
+          "memory": {
+            "samples": [
+              243630080.0,
+              244563968.0,
+              236240896.0,
+              241172480.0,
+              245170176.0
+            ],
+            "median": 243630080.0,
+            "mad": 1540096.0,
+            "relative_mad": 0.006321452589105582,
+            "minimum": 236240896.0,
+            "maximum": 245170176.0
+          }
+        },
+        "head": {
+          "time": {
+            "samples": [
+              1.648758334107697,
+              1.8296065418981016,
+              1.6431660829111934,
+              1.667890332872048,
+              1.606337625067681
+            ],
+            "median": 1.648758334107697,
+            "mad": 0.01913199876435101,
+            "relative_mad": 0.01160388297579414,
+            "minimum": 1.606337625067681,
+            "maximum": 1.8296065418981016
+          },
+          "memory": {
+            "samples": [
+              238583808.0,
+              240762880.0,
+              245186560.0,
+              240353280.0,
+              238190592.0
+            ],
+            "median": 240353280.0,
+            "mad": 1769472.0,
+            "relative_mad": 0.007361963190184049,
+            "minimum": 238190592.0,
+            "maximum": 245186560.0
+          }
+        },
+        "time_suspect": false,
+        "memory_suspect": false,
+        "noisy": false,
+        "budget": {
+          "time_fraction": 0.25,
+          "time_absolute_seconds": 0.25,
+          "memory_fraction": 0.2,
+          "memory_absolute_bytes": 20971520,
+          "maximum_relative_mad": 0.1,
+          "allocation_fraction": 0.2,
+          "maximum_allocation_growth_ratio": 12.0
+        },
+        "status": "passed",
+        "reason": "no paired engineering budget crossed"
+      }
+    },
+    "warm": {
+      "numerical": {
+        "passed": true,
+        "maximum_absolute_difference": 0.0,
+        "maximum_relative_difference": 0.0,
+        "comparisons": 80
+      },
+      "record_gates": [
+        {
+          "status": "passed",
+          "failures": [],
+          "rss_failures": []
+        }
+      ],
+      "physics": true,
+      "performance": {
+        "base": {
+          "time": {
+            "samples": [
+              1.531504083191976,
+              1.8508634171448648,
+              1.6383697499986738,
+              1.5941879160236567,
+              1.576959416968748
+            ],
+            "median": 1.5941879160236567,
+            "mad": 0.04418183397501707,
+            "relative_mad": 0.02771431995621866,
+            "minimum": 1.531504083191976,
+            "maximum": 1.8508634171448648
+          },
+          "memory": {
+            "samples": [
+              264978432.0,
+              260833280.0,
+              263864320.0,
+              248070144.0,
+              253329408.0
+            ],
+            "median": 260833280.0,
+            "mad": 4145152.0,
+            "relative_mad": 0.015891959798994975,
+            "minimum": 248070144.0,
+            "maximum": 264978432.0
+          }
+        },
+        "head": {
+          "time": {
+            "samples": [
+              1.6671474168542773,
+              1.7797819171100855,
+              1.5742444170173258,
+              1.6924342920538038,
+              1.8451141249388456
+            ],
+            "median": 1.6924342920538038,
+            "mad": 0.08734762505628169,
+            "relative_mad": 0.0516106447774014,
+            "minimum": 1.5742444170173258,
+            "maximum": 1.8451141249388456
+          },
+          "memory": {
+            "samples": [
+              256196608.0,
+              251428864.0,
+              248119296.0,
+              257490944.0,
+              258080768.0
+            ],
+            "median": 256196608.0,
+            "mad": 1884160.0,
+            "relative_mad": 0.00735435185777323,
+            "minimum": 248119296.0,
+            "maximum": 258080768.0
+          }
+        },
+        "time_suspect": false,
+        "memory_suspect": false,
+        "noisy": false,
+        "budget": {
+          "time_fraction": 0.25,
+          "time_absolute_seconds": 0.25,
+          "memory_fraction": 0.2,
+          "memory_absolute_bytes": 20971520,
+          "maximum_relative_mad": 0.1,
+          "allocation_fraction": 0.2,
+          "maximum_allocation_growth_ratio": 12.0
+        },
+        "status": "passed",
+        "reason": "no paired engineering budget crossed"
+      }
+    }
+  }
+}

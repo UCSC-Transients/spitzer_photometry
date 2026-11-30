@@ -1,0 +1,11 @@
+{
+  "summary.json": "1307f0c7fdacdd9904906d5dd0b3f8addf399d32232c2e0ee36f29f46ca40399",
+  "local-stage5-performance.json": "7b379bdb45ace5f43e5c011281d4ca8fb12fd469f1bc9029245fc802f453f5fe",
+  "performance-predeclaration.json": "03e30de99c16d65c935be58016413cffb1a86ec9a4940b2de826c7bb1de48c7f",
+  "local-stage1-performance.json": "8b2722de346beca9200c9994538277f0cf3473412c40ec600cd9017864c055dc",
+  "post-freeze-units-correction.patch": "4bbe87971a5cb00a91b186a6af4f83363ca8e5e86c3a714e80969d302a609b66",
+  "corrected-frozen-plan.json": "92b1db8d9f08f8a45709b977d96773fb677d99300367f35005df514e042218f5",
+  "original-frozen-plan.json": "385bac640ff0394fbb73eda09c1087d98d328fa56ef7a898a8672d738cc3a88a",
+  "local-stage6-performance.json": "b3d03f7bbb3d30212be86b401b2d6570c1fd93a3c27ae2ce0ad245cddc9866ac",
+  "environment.json": "b5f5fcc385953b85150e4a5b14783aab08364a460e0088902a93e221b6f374d3"
+}

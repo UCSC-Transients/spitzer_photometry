@@ -49,6 +49,8 @@ jobs:
         run: python scripts/validate_stage4.py --quick --draws 4096 --output-dir test-results/stage4-validation
       - name: Stage 5 dense-scalable positive-posterior equivalence
         run: python scripts/validate_stage5.py --quick --draws 4096 --output-dir test-results/stage5-validation
+      - name: Stage 6 blinded development and boundary diagnostics (promotion unapproved)
+        run: python scripts/validate_stage6.py --quick --draws 2048 --output-dir test-results/stage6-development
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
@@ -97,6 +99,16 @@ jobs:
           --repeats 5
           --draws 1024
           --timeout 180
+      - name: Paired Stage 6 end-to-end consumer on both static engines
+        if: success() || failure()
+        run: >-
+          python head/scripts/run_stage6_benchmarks.py
+          --base-repo base
+          --head-repo head
+          --output-dir benchmark-results/stage6
+          --repeats 5
+          --draws 2048
+          --timeout 180
       - name: Upload paired benchmark evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -122,6 +134,13 @@ jobs:
           python scripts/validate_internal_consistency.py --trials 20 --truth-flux-jy 0 --output-dir test-results/extended-zero
       - name: Real calibrated-PRF smoke or explicit skip
         run: pytest -m real_calibration --tb=short -q --junitxml=test-results/real-calibration.xml
+      - name: Freeze Stage 6 experiment before opening independent held-out seeds
+        run: python scripts/validate_stage6.py --freeze-plan --output-dir test-results/stage6-freeze
+      - name: Stage 6 independent held-out injections and paired SR/geometry refinements
+        run: >-
+          python scripts/validate_stage6.py --heldout
+          --frozen-plan test-results/stage6-freeze/plan.json
+          --output-dir test-results/stage6-heldout
       - name: Optional checksum-verified real-data status
         run: python scripts/check_stage1_real_data.py --output test-results/real-data-status.json
       - name: Upload diagnostics and test results

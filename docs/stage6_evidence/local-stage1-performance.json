@@ -1,0 +1,229 @@
+{
+  "base_repo": "/Users/rfoley/spitzer_photometry/.worktrees/base-06-transient-20261126-06",
+  "cases": {
+    "cold": {
+      "allocation": {
+        "base_large_median_bytes": 13789800.0,
+        "budget": {
+          "allocation_fraction": 0.2,
+          "maximum_allocation_growth_ratio": 12.0,
+          "maximum_relative_mad": 0.1,
+          "memory_absolute_bytes": 20971520,
+          "memory_fraction": 0.2,
+          "time_absolute_seconds": 0.25,
+          "time_fraction": 0.25
+        },
+        "head_large_fractional_growth": 0.0,
+        "head_large_maximum_bytes": 13789800.0,
+        "maximum_peak_growth_ratio": 9.472994361460085,
+        "passed": true,
+        "reason": "deterministic allocation bounds satisfied",
+        "structure_matches": true
+      },
+      "numerical": {
+        "comparisons": 20,
+        "maximum_absolute_difference": 0.0,
+        "maximum_relative_difference": 0.0,
+        "passed": true
+      },
+      "performance": {
+        "base": {
+          "memory": {
+            "mad": 1064960.0,
+            "maximum": 198983680.0,
+            "median": 182796288.0,
+            "minimum": 181731328.0,
+            "relative_mad": 0.005825938872456754,
+            "samples": [
+              198983680.0,
+              194756608.0,
+              182796288.0,
+              181731328.0,
+              182304768.0
+            ]
+          },
+          "time": {
+            "mad": 0.0020081258844584227,
+            "maximum": 0.04505170788615942,
+            "median": 0.032973541878163815,
+            "minimum": 0.030965415993705392,
+            "relative_mad": 0.06090112769439157,
+            "samples": [
+              0.04505170788615942,
+              0.032389041036367416,
+              0.032973541878163815,
+              0.03994591603986919,
+              0.030965415993705392
+            ]
+          }
+        },
+        "budget": {
+          "allocation_fraction": 0.2,
+          "maximum_allocation_growth_ratio": 12.0,
+          "maximum_relative_mad": 0.1,
+          "memory_absolute_bytes": 20971520,
+          "memory_fraction": 0.2,
+          "time_absolute_seconds": 0.25,
+          "time_fraction": 0.25
+        },
+        "head": {
+          "memory": {
+            "mad": 3194880.0,
+            "maximum": 195280896.0,
+            "median": 183926784.0,
+            "minimum": 180731904.0,
+            "relative_mad": 0.017370390165686797,
+            "samples": [
+              182796288.0,
+              180731904.0,
+              183926784.0,
+              189562880.0,
+              195280896.0
+            ]
+          },
+          "time": {
+            "mad": 0.0052720417734235525,
+            "maximum": 0.04307308397255838,
+            "median": 0.033744749845936894,
+            "minimum": 0.028472708072513342,
+            "relative_mad": 0.15623294875479254,
+            "samples": [
+              0.04145641694776714,
+              0.03370304103009403,
+              0.033744749845936894,
+              0.028472708072513342,
+              0.04307308397255838
+            ]
+          }
+        },
+        "memory_suspect": false,
+        "noisy": true,
+        "reason": "measurement dispersion exceeds the predeclared bound",
+        "status": "inconclusive",
+        "time_suspect": false
+      }
+    },
+    "warm": {
+      "allocation": {
+        "base_large_median_bytes": 13789800.0,
+        "budget": {
+          "allocation_fraction": 0.2,
+          "maximum_allocation_growth_ratio": 12.0,
+          "maximum_relative_mad": 0.1,
+          "memory_absolute_bytes": 20971520,
+          "memory_fraction": 0.2,
+          "time_absolute_seconds": 0.25,
+          "time_fraction": 0.25
+        },
+        "head_large_fractional_growth": 0.0,
+        "head_large_maximum_bytes": 13789800.0,
+        "maximum_peak_growth_ratio": 9.472994361460085,
+        "passed": true,
+        "reason": "deterministic allocation bounds satisfied",
+        "structure_matches": true
+      },
+      "numerical": {
+        "comparisons": 20,
+        "maximum_absolute_difference": 0.0,
+        "maximum_relative_difference": 0.0,
+        "passed": true
+      },
+      "performance": {
+        "base": {
+          "memory": {
+            "mad": 3096576.0,
+            "maximum": 201375744.0,
+            "median": 190824448.0,
+            "minimum": 183926784.0,
+            "relative_mad": 0.016227354683609512,
+            "samples": [
+              183926784.0,
+              187727872.0,
+              190824448.0,
+              201375744.0,
+              193150976.0
+            ]
+          },
+          "time": {
+            "mad": 0.0003042910248041153,
+            "maximum": 0.005433125188574195,
+            "median": 0.004964791936799884,
+            "minimum": 0.0045949171762913465,
+            "relative_mad": 0.06128978387768043,
+            "samples": [
+              0.004964791936799884,
+              0.004712875001132488,
+              0.0045949171762913465,
+              0.005433125188574195,
+              0.005269082961603999
+            ]
+          }
+        },
+        "budget": {
+          "allocation_fraction": 0.2,
+          "maximum_allocation_growth_ratio": 12.0,
+          "maximum_relative_mad": 0.1,
+          "memory_absolute_bytes": 20971520,
+          "memory_fraction": 0.2,
+          "time_absolute_seconds": 0.25,
+          "time_fraction": 0.25
+        },
+        "head": {
+          "memory": {
+            "mad": 5062656.0,
+            "maximum": 191217664.0,
+            "median": 185679872.0,
+            "minimum": 180617216.0,
+            "relative_mad": 0.027265507809053208,
+            "samples": [
+              190840832.0,
+              191217664.0,
+              185679872.0,
+              180617216.0,
+              183058432.0
+            ]
+          },
+          "time": {
+            "mad": 0.000415208050981164,
+            "maximum": 0.00785462511703372,
+            "median": 0.0056133330799639225,
+            "minimum": 0.005185124929994345,
+            "relative_mad": 0.07396818344223974,
+            "samples": [
+              0.006002499954774976,
+              0.00785462511703372,
+              0.005185124929994345,
+              0.0051981250289827585,
+              0.0056133330799639225
+            ]
+          }
+        },
+        "memory_suspect": false,
+        "noisy": false,
+        "reason": "no paired engineering budget crossed",
+        "status": "passed",
+        "time_suspect": false
+      }
+    }
+  },
+  "failures": [],
+  "head_repo": "/Users/rfoley/spitzer_photometry/.worktrees/author-06-transient-20261126-06",
+  "inconclusive": [
+    "cold: inconclusive"
+  ],
+  "limitations": [
+    "synthetic stable-API workload does not certify native calibrated-PRF science",
+    "hardware-absolute timing is reported but never gated",
+    "science-bias promotion tolerance remains unset"
+  ],
+  "repeats": 5,
+  "schema_version": "stage1-benchmark-v2",
+  "status": "inconclusive",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "timeout_seconds": 45.0
+}

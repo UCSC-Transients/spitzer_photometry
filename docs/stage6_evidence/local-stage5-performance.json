@@ -1,0 +1,405 @@
+{
+  "cases": {
+    "small": {
+      "cold": {
+        "status": "passed",
+        "numerical": {
+          "passed": true,
+          "maximum_absolute_difference": 0.0,
+          "maximum_relative_difference": 0.0,
+          "comparisons": 40
+        },
+        "positive": {
+          "passed": true,
+          "maximum_mean_mc_se": 0.0,
+          "maximum_covariance_mc_se": 0.0,
+          "maximum_gaussian_covariance_scaled_error": 0.0,
+          "failures": []
+        },
+        "performance": {
+          "base": {
+            "time": {
+              "samples": [
+                0.10345295793376863,
+                0.10456820903345942,
+                0.09217154188081622,
+                0.11817904212512076,
+                0.09572608303278685
+              ],
+              "median": 0.10345295793376863,
+              "mad": 0.007726874900981784,
+              "relative_mad": 0.07468974358305529,
+              "minimum": 0.09217154188081622,
+              "maximum": 0.11817904212512076
+            },
+            "memory": {
+              "samples": [
+                233914368.0,
+                210272256.0,
+                213860352.0,
+                219889664.0,
+                222461952.0
+              ],
+              "median": 219889664.0,
+              "mad": 6029312.0,
+              "relative_mad": 0.02741971537143283,
+              "minimum": 210272256.0,
+              "maximum": 233914368.0
+            }
+          },
+          "head": {
+            "time": {
+              "samples": [
+                0.1111586659681052,
+                0.10794029198586941,
+                0.09635495883412659,
+                0.11173449992202222,
+                0.10674320883117616
+              ],
+              "median": 0.10794029198586941,
+              "mad": 0.0032183739822357893,
+              "relative_mad": 0.029816243063870075,
+              "minimum": 0.09635495883412659,
+              "maximum": 0.11173449992202222
+            },
+            "memory": {
+              "samples": [
+                231686144.0,
+                236650496.0,
+                221560832.0,
+                225263616.0,
+                230424576.0
+              ],
+              "median": 230424576.0,
+              "mad": 5160960.0,
+              "relative_mad": 0.022397610921501707,
+              "minimum": 221560832.0,
+              "maximum": 236650496.0
+            }
+          },
+          "time_suspect": false,
+          "memory_suspect": false,
+          "noisy": false,
+          "budget": {
+            "time_fraction": 0.25,
+            "time_absolute_seconds": 0.25,
+            "memory_fraction": 0.2,
+            "memory_absolute_bytes": 20971520,
+            "maximum_relative_mad": 0.1,
+            "allocation_fraction": 0.2,
+            "maximum_allocation_growth_ratio": 12.0
+          },
+          "status": "passed",
+          "reason": "no paired engineering budget crossed"
+        },
+        "record_gates": {
+          "initial": {
+            "status": "passed",
+            "failures": [],
+            "rss_failures": []
+          }
+        }
+      },
+      "warm": {
+        "status": "inconclusive",
+        "numerical": {
+          "passed": true,
+          "maximum_absolute_difference": 0.0,
+          "maximum_relative_difference": 0.0,
+          "comparisons": 40
+        },
+        "positive": {
+          "passed": true,
+          "maximum_mean_mc_se": 0.0,
+          "maximum_covariance_mc_se": 0.0,
+          "maximum_gaussian_covariance_scaled_error": 0.0,
+          "failures": []
+        },
+        "performance": {
+          "base": {
+            "time": {
+              "samples": [
+                0.08703629090450704,
+                0.1286901249550283,
+                0.13364241598173976,
+                0.07165183406323195,
+                0.07200845796614885
+              ],
+              "median": 0.08703629090450704,
+              "mad": 0.015384456841275096,
+              "relative_mad": 0.17675910452289775,
+              "minimum": 0.07165183406323195,
+              "maximum": 0.13364241598173976
+            },
+            "memory": {
+              "samples": [
+                224002048.0,
+                236535808.0,
+                245514240.0,
+                232030208.0,
+                240680960.0
+              ],
+              "median": 236535808.0,
+              "mad": 4505600.0,
+              "relative_mad": 0.019048278728267646,
+              "minimum": 224002048.0,
+              "maximum": 245514240.0
+            }
+          },
+          "head": {
+            "time": {
+              "samples": [
+                0.09247220889665186,
+                0.08206374989822507,
+                0.07755924994125962,
+                0.09094966622069478,
+                0.08820229186676443
+              ],
+              "median": 0.08820229186676443,
+              "mad": 0.004269917029887438,
+              "relative_mad": 0.04841049976725592,
+              "minimum": 0.07755924994125962,
+              "maximum": 0.09247220889665186
+            },
+            "memory": {
+              "samples": [
+                219856896.0,
+                231555072.0,
+                234930176.0,
+                241549312.0,
+                249249792.0
+              ],
+              "median": 234930176.0,
+              "mad": 6619136.0,
+              "relative_mad": 0.028174907594671873,
+              "minimum": 219856896.0,
+              "maximum": 249249792.0
+            }
+          },
+          "time_suspect": false,
+          "memory_suspect": false,
+          "noisy": true,
+          "budget": {
+            "time_fraction": 0.25,
+            "time_absolute_seconds": 0.25,
+            "memory_fraction": 0.2,
+            "memory_absolute_bytes": 20971520,
+            "maximum_relative_mad": 0.1,
+            "allocation_fraction": 0.2,
+            "maximum_allocation_growth_ratio": 12.0
+          },
+          "status": "inconclusive",
+          "reason": "measurement dispersion exceeds the predeclared bound"
+        },
+        "record_gates": {
+          "initial": {
+            "status": "passed",
+            "failures": [],
+            "rss_failures": []
+          }
+        }
+      }
+    },
+    "native9": {
+      "cold": {
+        "status": "inconclusive",
+        "numerical": {
+          "passed": true,
+          "maximum_absolute_difference": 0.0,
+          "maximum_relative_difference": 0.0,
+          "comparisons": 40
+        },
+        "positive": {
+          "passed": true,
+          "maximum_mean_mc_se": 0.0,
+          "maximum_covariance_mc_se": 0.0,
+          "maximum_gaussian_covariance_scaled_error": 0.0,
+          "failures": []
+        },
+        "performance": {
+          "base": {
+            "time": {
+              "samples": [
+                0.19691083300858736,
+                0.2706462498754263,
+                0.1853827501181513,
+                0.3072251249104738,
+                0.30082033295184374
+              ],
+              "median": 0.2706462498754263,
+              "mad": 0.03657887503504753,
+              "relative_mad": 0.13515382183157587,
+              "minimum": 0.1853827501181513,
+              "maximum": 0.3072251249104738
+            },
+            "memory": {
+              "samples": [
+                230440960.0,
+                224018432.0,
+                229687296.0,
+                215728128.0,
+                223444992.0
+              ],
+              "median": 224018432.0,
+              "mad": 5668864.0,
+              "relative_mad": 0.025305346302932786,
+              "minimum": 215728128.0,
+              "maximum": 230440960.0
+            }
+          },
+          "head": {
+            "time": {
+              "samples": [
+                0.24502887506969273,
+                0.20226241601631045,
+                0.18770429119467735,
+                0.22541883308440447,
+                0.4037766249384731
+              ],
+              "median": 0.22541883308440447,
+              "mad": 0.023156417068094015,
+              "relative_mad": 0.10272618641151188,
+              "minimum": 0.18770429119467735,
+              "maximum": 0.4037766249384731
+            },
+            "memory": {
+              "samples": [
+                242581504.0,
+                237715456.0,
+                230899712.0,
+                221298688.0,
+                227147776.0
+              ],
+              "median": 230899712.0,
+              "mad": 6815744.0,
+              "relative_mad": 0.029518200525083374,
+              "minimum": 221298688.0,
+              "maximum": 242581504.0
+            }
+          },
+          "time_suspect": false,
+          "memory_suspect": false,
+          "noisy": true,
+          "budget": {
+            "time_fraction": 0.25,
+            "time_absolute_seconds": 0.25,
+            "memory_fraction": 0.2,
+            "memory_absolute_bytes": 20971520,
+            "maximum_relative_mad": 0.1,
+            "allocation_fraction": 0.2,
+            "maximum_allocation_growth_ratio": 12.0
+          },
+          "status": "inconclusive",
+          "reason": "measurement dispersion exceeds the predeclared bound"
+        },
+        "record_gates": {
+          "initial": {
+            "status": "passed",
+            "failures": [],
+            "rss_failures": []
+          }
+        }
+      },
+      "warm": {
+        "status": "passed",
+        "numerical": {
+          "passed": true,
+          "maximum_absolute_difference": 0.0,
+          "maximum_relative_difference": 0.0,
+          "comparisons": 40
+        },
+        "positive": {
+          "passed": true,
+          "maximum_mean_mc_se": 0.0,
+          "maximum_covariance_mc_se": 0.0,
+          "maximum_gaussian_covariance_scaled_error": 0.0,
+          "failures": []
+        },
+        "performance": {
+          "base": {
+            "time": {
+              "samples": [
+                0.17644637497141957,
+                0.1727391250897199,
+                0.2054813748691231,
+                0.16785575007088482,
+                0.16734333289787173
+              ],
+              "median": 0.1727391250897199,
+              "mad": 0.004883375018835068,
+              "relative_mad": 0.028270231288358476,
+              "minimum": 0.16734333289787173,
+              "maximum": 0.2054813748691231
+            },
+            "memory": {
+              "samples": [
+                236634112.0,
+                224624640.0,
+                230752256.0,
+                220102656.0,
+                234831872.0
+              ],
+              "median": 230752256.0,
+              "mad": 5881856.0,
+              "relative_mad": 0.025489917637034933,
+              "minimum": 220102656.0,
+              "maximum": 236634112.0
+            }
+          },
+          "head": {
+            "time": {
+              "samples": [
+                0.16652979119680822,
+                0.1826047080103308,
+                0.17858458310365677,
+                0.18322991696186364,
+                0.18252791720442474
+              ],
+              "median": 0.18252791720442474,
+              "mad": 0.0007019997574388981,
+              "relative_mad": 0.0038459856891517774,
+              "minimum": 0.16652979119680822,
+              "maximum": 0.18322991696186364
+            },
+            "memory": {
+              "samples": [
+                233750528.0,
+                228524032.0,
+                229392384.0,
+                229523456.0,
+                224509952.0
+              ],
+              "median": 229392384.0,
+              "mad": 868352.0,
+              "relative_mad": 0.0037854438968645096,
+              "minimum": 224509952.0,
+              "maximum": 233750528.0
+            }
+          },
+          "time_suspect": false,
+          "memory_suspect": false,
+          "noisy": false,
+          "budget": {
+            "time_fraction": 0.25,
+            "time_absolute_seconds": 0.25,
+            "memory_fraction": 0.2,
+            "memory_absolute_bytes": 20971520,
+            "maximum_relative_mad": 0.1,
+            "allocation_fraction": 0.2,
+            "maximum_allocation_growth_ratio": 12.0
+          },
+          "status": "passed",
+          "reason": "no paired engineering budget crossed"
+        },
+        "record_gates": {
+          "initial": {
+            "status": "passed",
+            "failures": [],
+            "rss_failures": []
+          }
+        }
+      }
+    }
+  },
+  "science_promotion_approved": false
+}

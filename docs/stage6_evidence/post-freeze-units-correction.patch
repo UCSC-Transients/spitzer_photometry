@@ -1,0 +1,100 @@
+diff --git a/scripts/validate_stage6.py b/scripts/validate_stage6.py
+index 621a2db..948cc45 100644
+--- a/scripts/validate_stage6.py
++++ b/scripts/validate_stage6.py
+@@ -127,25 +127,31 @@ def main() -> int:
+     parser.add_argument('--quick',action='store_true')
+     parser.add_argument('--freeze-plan',action='store_true')
+     parser.add_argument('--heldout',action='store_true')
++    parser.add_argument('--refinements-only',action='store_true',help='Post-unblinding SR units correction on reused development seeds; no new coverage claim')
+     parser.add_argument('--frozen-plan',type=Path)
+     args = parser.parse_args()
+     args.output_dir.mkdir(parents=True,exist_ok=False)
+     if args.freeze_plan:
+         (args.output_dir/'plan.json').write_text(json.dumps(declared_plan(ROOT,args.draws),indent=2)+'\n')
+         return 0
+-    if args.heldout:
++    if args.heldout or args.refinements_only:
+         if args.quick or not args.frozen_plan:
+             raise ValueError('Held-out run requires its frozen plan and complete seed pool')
++        if args.heldout and args.refinements_only:
++            raise ValueError('Post-unblinding corrections are separate from the held-out experiment')
+         plan = json.loads(args.frozen_plan.read_text())
+         if plan != json.loads(json.dumps(declared_plan(ROOT,args.draws))):
+             raise ValueError('Model/code/config changed after freeze; do not reuse held-out data')
+     else:
+         plan = declared_plan(ROOT,args.draws)
+     (args.output_dir/'plan.json').write_text(json.dumps(plan,indent=2)+'\n')
+-    seeds = HELDOUT if args.heldout else DEVELOPMENT[:1] if args.quick else DEVELOPMENT
++    seeds = (DEVELOPMENT[:2] if args.refinements_only else HELDOUT if args.heldout
++             else DEVELOPMENT[:1] if args.quick else DEVELOPMENT)
+     cases = CASES if not args.quick else (CASES[0],CASES[1],CASES[8],CASES[9])
+     tasks = [(seed,case,1,3) for seed in seeds for case in cases]
+-    if not args.quick:
++    if args.refinements_only:
++        tasks = [(seed,case,sr,3) for seed in DEVELOPMENT[:2] for case in (CASES[1],CASES[3]) for sr in (1,2,4)]
++    elif not args.quick:
+         tasks += [(seed,case,sr,3) for seed in seeds[:2] for case in (CASES[1],CASES[3]) for sr in (2,4)]
+         tasks += [(seed,CASES[8],1,5) for seed in seeds[:2]]
+     records = []
+@@ -181,6 +187,7 @@ def main() -> int:
+     boundary,arrays = boundary_calibration()
+     metrics = dict(records=records,summary=summarize(records),boundary_calibration=boundary,
+                    heldout=args.heldout,independent_seeds=list(seeds),science_promotion_approved=False,
++                   post_unblinding_units_correction=args.refinements_only,
+                    failures=sum(r['status'] != 'completed' for r in records),
+                    runtime=dict(python=sys.version,platform=platform.platform(),source_sha256=source_checksum(ROOT),
+                                 head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+diff --git a/src/stage6_validation.py b/src/stage6_validation.py
+index b613b74..85d202a 100644
+--- a/src/stage6_validation.py
++++ b/src/stage6_validation.py
+@@ -115,9 +115,11 @@ def injection(*, seed: int, flux: float, templates: int = 3, complexity: float =
+                      float(w),frames[0].exposure_id,'synthetic independent calibrated correlated translation/position mode',
+                      np.array([star+np.array([.01*sr*z[0],0.])]),nucleus+np.array([-.02*sr*z[0],0.]))
+                      for z,w in zip(nodes,weights))
+-    # Intrinsic angular widths; flux-per-grid-cell scales with its solid angle.
+-    models = (StaticHypothesis('gp3.66-point',3.66,5e-5/sr**2,1.2e-4/sr**2,.01,.5),
+-              StaticHypothesis('gp2.8-resolved',2.8,5e-5/sr**2,1.2e-4/sr**2,.01,.5,(.1*sr,.1*sr,0.)))
++    # F interpolates native-equivalent surface brightness, not integrated fine
++    # cell flux. GP mean/SD therefore stay fixed with SR. Only source-profile
++    # widths expressed in reference pixels scale with SR (fixed angular width).
++    models = (StaticHypothesis('gp3.66-point',3.66,5e-5,1.2e-4,.01,.5),
++              StaticHypothesis('gp2.8-resolved',2.8,5e-5,1.2e-4,.01,.5,(.1*sr,.1*sr,0.)))
+     blind = BlindInput(tuple(frames),reference,shape,xy,np.array([star]),nucleus,geometry,models,(ids[5],))
+     truth = dict(seed=seed,name=name,flux_jy=flux,position_xy=truth_position.tolist(),sr=sr,
+                  templates=templates,calibration='synthetic integrated PRF; independent continuous optical truth',
+@@ -139,5 +141,6 @@ def declared_plan(root: Path, draws: int) -> dict:
+                 heldout_seeds=HELDOUT, draws=draws, minimum_ess=256, minimum_static_accepted=512,
+                 sr_pairs=[1,2,4], geometry_orders=[3,5], flux_prior_sigma_jy=.003,
+                 model_selection='fixed two GP/nuclear candidates, equal prior mass; template evidence then science update',
++                host_units='Jy/native pixel surface brightness; mean=1.2e-4 and SD=5e-5 independent of SR',
+                 interval='95% central posterior credible interval; one-sided 95% posterior upper limit',
+                 fractional_bias_tolerance=None, coverage_tolerance=None, science_promotion_approved=False)
+diff --git a/tests/test_stage6_transient.py b/tests/test_stage6_transient.py
+index de4575a..2fad95c 100644
+--- a/tests/test_stage6_transient.py
++++ b/tests/test_stage6_transient.py
+@@ -298,3 +298,22 @@ def test_real_native_transient_column_retains_calibration_and_crop():
+                       host_operators=(Design.from_matrix(np.ones((49,1))),))
+     np.testing.assert_array_equal(d[:,0],star_response(image,wcs,p,np.zeros(2)).ravel())
+     assert 0 < d.sum() < 1
++
++
++def test_sr_prior_preserves_native_surface_brightness_contract():
++    from src.stage6_validation import injection
++    from src.stage4_validation import synthetic_host_context
++    from src.scalable_operators import frozen_host_operator
++    predictions = []
++    native = validation_wcs(); native.wcs.crpix = [2.,2.]
++    for sr in (1,2,4):
++        b,_,_ = injection(seed=61001,flux=5e-5,sr=sr)
++        for h in b.hypotheses:
++            # Established Stage 4/5 units: interpolation must preserve surface
++            # brightness, not divide the prior by fine-grid solid angle.
++            assert h.amplitude_jy == 5e-5
++            with synthetic_host_context():
++                op = frozen_host_operator(b.reference,native,b.shape,(3,3),'ch2',is_full_array=True)
++                predictions.append(op.forward(np.full(np.prod(b.shape),h.host_mean_jy)))
++    for p in predictions[1:]:
++        np.testing.assert_allclose(p,predictions[0],rtol=1e-12,atol=1e-15)
